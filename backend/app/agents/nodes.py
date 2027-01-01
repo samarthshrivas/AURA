@@ -10,6 +10,7 @@ from app.providers.base import LLMProvider, SearchProvider
 from app.schemas.evidence import EvidenceRecord
 from app.schemas.report import ResearchReport
 from app.schemas.sources import SourceRecord
+from app.services.budgets import BudgetTracker
 from app.services.citation_validator import CitationIntegrityError, validate_report_or_raise
 from app.services.planning import generate_plan
 from app.services.reporting import generate_report
@@ -20,6 +21,7 @@ from app.tools.search import compute_content_hash, normalize_url
 class AgentDependencies:
     llm: LLMProvider
     search: SearchProvider
+    budget: BudgetTracker | None = None
 
 
 def planner_node(state: ResearchState, deps: AgentDependencies) -> ResearchState:
@@ -35,6 +37,10 @@ def researcher_node(state: ResearchState, deps: AgentDependencies) -> ResearchSt
     """Collect normalized, deduplicated sources and evidence snippets."""
     constraints = state.get("constraints")
     max_results = constraints.max_sources if constraints else 5
+    if deps.budget is not None:
+        max_results = min(max_results, max(0, deps.budget.max_sources - deps.budget.sources_used))
+    if max_results == 0:
+        return {**state, "sources": [], "evidence": []}
     results = deps.search.search(state["objective"], max_results=max_results)
     now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
     sources: list[SourceRecord] = []
@@ -69,6 +75,8 @@ def researcher_node(state: ResearchState, deps: AgentDependencies) -> ResearchSt
                 claim_relation="supports",
             )
         )
+    if deps.budget is not None:
+        deps.budget.record_sources(len(sources))
     return {
         **state,
         "sources": sources,
