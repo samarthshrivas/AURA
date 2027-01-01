@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-025 — Citation-backed report generation (Done)
+- Current task: AURA-026 — Report and sources UI (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-025-report-generation
+- Current branch: feat/AURA-026-report-sources-ui
 
 ## Milestones
 | Milestone | Status |
@@ -38,7 +38,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-023 completed on `feat/AURA-023-safe-page-reader`. Added SSRF-safe reader with scheme/host/DNS/IP checks, manual redirect re-validation, timeout, size/content-type limits, and HTML text extraction. Checks: `ruff check`, `ruff format --check`, `mypy app` (36 source files), `pytest -q` 68 passed. Merged via PR #16.
 - 2027-01-01: AURA-024 completed on `feat/AURA-024-evidence-storage`. Added `EvidenceRecord` schema, evidence repository with actor-scoped listing, and `store_evidence_from_sources` with deduplication. Checks: `ruff check`, `ruff format --check`, `mypy app` (39 source files), `pytest -q` 70 passed. Merged via PR #17.
 - 2027-01-01: NVIDIA provider wired on `feat/AURA-020-nvidia-provider` per user request. Added `NVIDIALLMProvider` (stdlib HTTP to NVIDIA NIM chat completions), `LLM_PROVIDER`/`NVIDIA_MODEL`/`NVIDIA_API_KEY` settings with validation, stdlib `backend/.env` loader, and factory selection. Key stored only in gitignored `backend/.env`; documented setup in `README.md` and `.env.example`. Checks: `ruff check`, `ruff format --check`, `mypy app` (40 source files), `pytest -q` 75 passed; live call to `nvidia/nemotron-3.5-super-vl-120b-a12b` returned `OK`. Merged via PR #18.
-- 2027-01-01: AURA-025 completed on `feat/AURA-025-report-generation`. Added `ResearchReport`/`ReportSection`/`Citation` schemas, `generate_report` grounded strictly in stored source IDs, and artifact persistence with actor-scoped retrieval. Checks: `ruff check`, `ruff format --check`, `mypy app` (43 source files), `pytest -q` 77 passed.
+- 2027-01-01: AURA-025 completed on `feat/AURA-025-report-generation`. Added `ResearchReport`/`ReportSection`/`Citation` schemas, `generate_report` grounded strictly in stored source IDs, and artifact persistence with actor-scoped retrieval. Checks: `ruff check`, `ruff format --check`, `mypy app` (43 source files), `pytest -q` 77 passed. Merged via PR #19.
+- 2027-01-01: AURA-026 completed on `feat/AURA-026-report-sources-ui`. Added `/api/v1/runs/{id}/report` and `/sources` endpoints, frontend types/client methods, and `ReportAndSources` panel with navigable citation links and evidence snippets. Checks: backend `ruff`/`mypy`/`pytest -q` 81 passed; frontend `lint`/`typecheck`/`build` passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.

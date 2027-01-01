@@ -31,7 +31,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 | AURA-023 | Safe page reader | P1 | Done | SSRF controls, timeouts, size/content checks |
 | AURA-024 | Source/evidence storage | P0 | Done | Metadata and evidence persisted |
 | AURA-025 | Citation-backed report generation | P0 | Done | Report references stored source IDs |
-| AURA-026 | Report and sources UI | P0 | Backlog | Navigable source references |
+| AURA-026 | Report and sources UI | P0 | Done | Navigable source references |
 | AURA-027 | Citation integrity validator | P0 | Backlog | Unknown source IDs rejected |
 
 ## M3 — Orchestration
