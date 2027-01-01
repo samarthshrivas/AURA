@@ -63,8 +63,14 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | GET | `/health`, `/api/v1/health` | Liveness JSON: `{"status":"ok","service":"aura-backend","version":"0.1.0"}` |
 | GET | `/api/v1/health/ready` | DB readiness (200 `{"status":"ok","database":"ok"}`, 503 if unavailable) |
 | GET | `/api/v1/version` | Service name and version |
+| POST | `/api/v1/runs` | Create a queued research run (201) |
+| GET | `/api/v1/runs` | Paginated runs for the current actor (`limit`, `offset`) |
+| GET | `/api/v1/runs/{run_id}` | Run detail, constraints, plan |
+| POST | `/api/v1/runs/{run_id}/cancel` | Cooperative cancellation (idempotent; 409 if finished) |
 
 CORS is restricted to `CORS_ORIGINS` (default `http://127.0.0.1:3000,http://localhost:3000`).
+Authentication is deferred; `AURA_DEV_USER_ID` / `AURA_DEV_WORKSPACE_ID` define the
+dev actor, and all run queries are scoped to that actor.
 Tests: `cd backend && python -m pytest -q`
 
 ### Database (local default: on-demand SQLite)
