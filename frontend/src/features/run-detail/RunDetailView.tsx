@@ -6,6 +6,8 @@ import Link from "next/link";
 import { ApiError, cancelRun, getRun } from "@/lib/api/client";
 import type { RunDetail } from "@/types/run";
 
+import { ReportAndSources } from "./ReportAndSources";
+
 export function RunDetailView({ runId }: { runId: string }) {
   const [run, setRun] = useState<RunDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -138,6 +140,8 @@ export function RunDetailView({ runId }: { runId: string }) {
           <p className="mt-2 text-sm text-slate-600">No plan has been created yet.</p>
         )}
       </section>
+
+      <ReportAndSources runId={run.id} />
     </div>
   );
 }

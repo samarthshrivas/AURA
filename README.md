@@ -68,6 +68,8 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | GET | `/api/v1/runs/{run_id}` | Run detail, constraints, plan |
 | POST | `/api/v1/runs/{run_id}/cancel` | Cooperative cancellation (idempotent; 409 if finished) |
 | GET | `/api/v1/runs/{run_id}/events` | SSE stream of persisted events; replay via `Last-Event-ID` or `?after=` |
+| GET | `/api/v1/runs/{run_id}/report` | Citation-backed report (404 until generated) |
+| GET | `/api/v1/runs/{run_id}/sources` | Normalized sources and evidence snippets |
 
 CORS is restricted to `CORS_ORIGINS` (default `http://127.0.0.1:3000,http://localhost:3000`).
 Authentication is deferred; `AURA_DEV_USER_ID` / `AURA_DEV_WORKSPACE_ID` define the

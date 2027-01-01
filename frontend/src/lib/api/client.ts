@@ -1,4 +1,11 @@
-import type { CreateRunRequest, RunDetail, RunListResponse, RunSummary } from "@/types/run";
+import type {
+  CreateRunRequest,
+  ResearchReport,
+  RunDetail,
+  RunListResponse,
+  RunSummary,
+  SourcesResponse,
+} from "@/types/run";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
 
@@ -48,4 +55,12 @@ export function cancelRun(runId: string): Promise<{ id: string; status: string }
     `/api/v1/runs/${encodeURIComponent(runId)}/cancel`,
     { method: "POST" },
   );
+}
+
+export function getReport(runId: string): Promise<ResearchReport> {
+  return request<ResearchReport>(`/api/v1/runs/${encodeURIComponent(runId)}/report`);
+}
+
+export function getSources(runId: string): Promise<SourcesResponse> {
+  return request<SourcesResponse>(`/api/v1/runs/${encodeURIComponent(runId)}/sources`);
 }
