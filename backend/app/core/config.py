@@ -49,21 +49,17 @@ def get_settings() -> Settings:
     """Load and validate settings from the environment, or raise ConfigError."""
     environment = os.environ.get("AURA_ENV", "dev").strip().lower()
     log_level = os.environ.get("LOG_LEVEL", "INFO").strip().upper()
-    database_url = os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL).strip() or DEFAULT_DATABASE_URL
-    timeout_raw = os.environ.get("REQUEST_TIMEOUT_SECONDS", "30").strip()
-    cors_raw = os.environ.get(
-        "CORS_ORIGINS", "http://127.0.0.1:3000,http://localhost:3000"
+    database_url = (
+        os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL).strip() or DEFAULT_DATABASE_URL
     )
+    timeout_raw = os.environ.get("REQUEST_TIMEOUT_SECONDS", "30").strip()
+    cors_raw = os.environ.get("CORS_ORIGINS", "http://127.0.0.1:3000,http://localhost:3000")
 
     errors: list[str] = []
     if environment not in VALID_ENVIRONMENTS:
-        errors.append(
-            f"AURA_ENV must be one of {sorted(VALID_ENVIRONMENTS)} (got {environment!r})"
-        )
+        errors.append(f"AURA_ENV must be one of {sorted(VALID_ENVIRONMENTS)} (got {environment!r})")
     if log_level not in VALID_LOG_LEVELS:
-        errors.append(
-            f"LOG_LEVEL must be one of {sorted(VALID_LOG_LEVELS)} (got {log_level!r})"
-        )
+        errors.append(f"LOG_LEVEL must be one of {sorted(VALID_LOG_LEVELS)} (got {log_level!r})")
     if not database_url.startswith("sqlite:///"):
         errors.append("DATABASE_URL must start with 'sqlite:///' for on-demand storage")
     try:

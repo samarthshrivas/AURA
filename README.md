@@ -85,7 +85,26 @@ cd frontend
 npm ci
 npm run dev
 ```
-Open `http://127.0.0.1:3000`. Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
+Open `http://127.0.0.1:3000`.
+
+## Checks
+Run from the repository root:
+```bash
+# Backend
+cd backend
+python -m ruff check .
+python -m ruff format --check .
+python -m mypy app
+python -m pytest -q
+cd ..
+
+# Frontend
+cd frontend
+npm run lint
+npm run typecheck
+npm run build
+```
+Format backend code with `python -m ruff format .` in `backend/`.
 
 ## MVP acceptance
 - Create/list/view/cancel research runs.
