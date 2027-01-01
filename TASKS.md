@@ -25,7 +25,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 ## M2 — Research workflow
 | ID | Task | Priority | Status | Acceptance |
 |---|---|---:|---|---|
-| AURA-020 | LLM/search provider interfaces and mocks | P0 | Backlog | Typed contracts and deterministic mocks |
+| AURA-020 | LLM/search provider interfaces and mocks | P0 | Done | Typed contracts and deterministic mocks |
 | AURA-021 | Bounded plan generation | P0 | Backlog | Schema-valid plan and limits |
 | AURA-022 | Search adapter | P0 | Backlog | Normalized, persisted results |
 | AURA-023 | Safe page reader | P1 | Backlog | SSRF controls, timeouts, size/content checks |
