@@ -9,6 +9,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import approvals, events, health, reports, runs
 from app.core.config import APP_VERSION, get_settings
 from app.core.database import connect
+from app.core.logging import configure_logging
+from app.core.middleware import TraceMiddleware
 from app.core.security import get_current_actor
 from app.repositories.migrations import apply_migrations
 from app.repositories.runs import ensure_actor
@@ -22,7 +24,9 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
+configure_logging()
 app = FastAPI(title="AURA API", version=APP_VERSION, lifespan=lifespan)
+app.add_middleware(TraceMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
