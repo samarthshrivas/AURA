@@ -57,9 +57,14 @@ cd backend
 python -m pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
-Health check: `GET http://127.0.0.1:8000/health` (also `/api/v1/health`) returns
-`{"status":"ok","service":"aura-backend","version":"0.1.0"}`.
-Readiness check: `GET /api/v1/health/ready` verifies database connectivity.
+### API endpoints (current)
+| Method | Path | Description |
+|---|---|---|
+| GET | `/health`, `/api/v1/health` | Liveness JSON: `{"status":"ok","service":"aura-backend","version":"0.1.0"}` |
+| GET | `/api/v1/health/ready` | DB readiness (200 `{"status":"ok","database":"ok"}`, 503 if unavailable) |
+| GET | `/api/v1/version` | Service name and version |
+
+CORS is restricted to `CORS_ORIGINS` (default `http://127.0.0.1:3000,http://localhost:3000`).
 Tests: `cd backend && python -m pytest -q`
 
 ### Database (local default: on-demand SQLite)

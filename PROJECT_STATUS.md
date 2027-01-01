@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-010 — Data model and migrations (Done)
+- Current task: AURA-011 — Health/version endpoints (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-010-data-model
+- Current branch: feat/AURA-011-health-version
 
 ## Milestones
 | Milestone | Status |
@@ -25,7 +25,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-003 completed on `feat/AURA-003-env-validation`. Added typed `Settings` with `ConfigError` reporting all invalid/missing env values, committed `.env.example` with no secrets, documented env config in `README.md`. Checks: `python -m pytest -q` 15 passed. Merged via PR #3.
 - 2027-01-01: AURA-004 completed on `feat/AURA-004-quality-checks`. Configured ruff (lint/format) and strict mypy in `backend/pyproject.toml`, added to `requirements-dev.txt`, documented all backend/frontend check commands in `README.md`. Checks: `ruff check`, `ruff format --check`, `mypy app`, `pytest -q` (15 passed), frontend `lint`/`typecheck`/`build` all passed. Merged via PR #4.
 - 2027-01-01: AURA-005 completed on `feat/AURA-005-ci-workflow`. Added `.github/workflows/ci.yml` running backend (ruff check/format, mypy, pytest) and frontend (lint, typecheck, build) checks on push/PR. M0 exit criteria met locally; GitHub Actions run 53154892998 on `main` passed (frontend: success, backend: success). Merged via PR #5.
-- 2027-01-01: AURA-010 completed on `feat/AURA-010-data-model`. Added domain enums, versioned idempotent SQLite migration `0001_initial` covering all DATA_MODEL tables, and `python -m app.repositories.migrate` CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (15 source files), `pytest -q` 18 passed; CLI applied migration once then reported up to date.
+- 2027-01-01: AURA-010 completed on `feat/AURA-010-data-model`. Added domain enums, versioned idempotent SQLite migration `0001_initial` covering all DATA_MODEL tables, and `python -m app.repositories.migrate` CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (15 source files), `pytest -q` 18 passed; CLI applied migration once then reported up to date. Merged via PR #6.
+- 2027-01-01: AURA-011 completed on `feat/AURA-011-health-version`. Added `/api/v1/version`, documented all current endpoints in `README.md`, enabled narrow CORS from `CORS_ORIGINS`. Checks: `ruff check`, `ruff format --check`, `mypy app`, `pytest -q` 21 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.

@@ -1,10 +1,10 @@
-"""Health check routes."""
+"""Health and version routes."""
 
 from fastapi import APIRouter, HTTPException
 
 from app.core.config import APP_NAME, APP_VERSION
 from app.core.database import check_health
-from app.schemas.health import HealthResponse, ReadinessResponse
+from app.schemas.health import HealthResponse, ReadinessResponse, VersionResponse
 
 router = APIRouter(tags=["health"])
 
@@ -21,3 +21,9 @@ def get_readiness() -> ReadinessResponse:
     if not check_health():
         raise HTTPException(status_code=503, detail="database unavailable")
     return ReadinessResponse(status="ok", database="ok")
+
+
+@router.get("/version", response_model=VersionResponse)
+def get_version() -> VersionResponse:
+    """Return service name and version."""
+    return VersionResponse(service=APP_NAME, version=APP_VERSION)

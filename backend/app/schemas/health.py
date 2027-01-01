@@ -1,4 +1,4 @@
-"""Response schemas for the health endpoints."""
+"""Response schemas for the health and version endpoints."""
 
 from pydantic import BaseModel
 
@@ -12,3 +12,8 @@ class HealthResponse(BaseModel):
 class ReadinessResponse(BaseModel):
     status: str
     database: str
+
+
+class VersionResponse(BaseModel):
+    service: str
+    version: str
