@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-023 — Safe page reader (Done)
+- Current task: AURA-024 — Source/evidence storage (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-023-safe-page-reader
+- Current branch: feat/AURA-024-evidence-storage
 
 ## Milestones
 | Milestone | Status |
@@ -35,7 +35,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-020 completed on `feat/AURA-020-provider-adapters`. Added `LLMProvider`/`SearchProvider` contracts, typed `LLMResponse`/`SearchResult`, deterministic `MockLLMProvider`/`MockSearchProvider`, and factory. Checks: `ruff check`, `ruff format --check`, `mypy app` (27 source files), `pytest -q` 38 passed. Merged via PR #13.
 - 2027-01-01: AURA-021 completed on `feat/AURA-021-plan-generation`. Added `ResearchPlan`/`PlanStep` schemas with unique step keys and `generate_plan` bounded by `max_steps` and `MAX_PLAN_STEPS`. Checks: `ruff check`, `ruff format --check`, `mypy app` (30 source files), `pytest -q` 43 passed. Merged via PR #14.
 - 2027-01-01: AURA-022 completed on `feat/AURA-022-search-adapter`. Added URL normalization, content hashing, deduplicated source persistence, and actor-scoped source listing. Checks: `ruff check`, `ruff format --check`, `mypy app` (34 source files), `pytest -q` 46 passed. Merged via PR #15.
-- 2027-01-01: AURA-023 completed on `feat/AURA-023-safe-page-reader`. Added SSRF-safe reader with scheme/host/DNS/IP checks, manual redirect re-validation, timeout, size/content-type limits, and HTML text extraction. Checks: `ruff check`, `ruff format --check`, `mypy app` (36 source files), `pytest -q` 68 passed.
+- 2027-01-01: AURA-023 completed on `feat/AURA-023-safe-page-reader`. Added SSRF-safe reader with scheme/host/DNS/IP checks, manual redirect re-validation, timeout, size/content-type limits, and HTML text extraction. Checks: `ruff check`, `ruff format --check`, `mypy app` (36 source files), `pytest -q` 68 passed. Merged via PR #16.
+- 2027-01-01: AURA-024 completed on `feat/AURA-024-evidence-storage`. Added `EvidenceRecord` schema, evidence repository with actor-scoped listing, and `store_evidence_from_sources` with deduplication. Checks: `ruff check`, `ruff format --check`, `mypy app` (39 source files), `pytest -q` 70 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
