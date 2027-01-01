@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-053 — Document-grounded Q&A (Done)
+- Current task: AURA-060 — Browser end-to-end tests (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-053-document-qa
+- Current branch: feat/AURA-060-e2e-tests
 
 ## Milestones
 | Milestone | Status |
@@ -16,7 +16,7 @@ Only record verified facts. Update at the beginning and end of each implementati
 | M3 — Agent orchestration | Done |
 | M4 — Reliability and safety | Done |
 | M5 — Files and knowledge | Done |
-| M6 — Release readiness | Not started |
+| M6 — Release readiness | In Progress |
 
 ## Work log
 - YYYY-MM-DD: Planning files created; implementation not started.
@@ -55,7 +55,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-050 completed on `feat/AURA-050-file-upload`. Added migration `0004_documents` (documents, document_chunks, FTS5 index), upload validation (type/size/filename/null bytes), and actor-scoped upload/list/get API. Checks: `ruff check`, `ruff format --check`, `mypy app` (68 source files), `pytest -q` 141 passed. Merged via PR #33.
 - 2027-01-01: AURA-051 completed on `feat/AURA-051-document-parsing`. Added stdlib-only bounded parsing for TXT, Markdown (sections), DOCX (zip/XML), and PDF (FlateDecode text streams) with safe `ParseError` handling. Checks: `ruff check`, `ruff format --check`, `mypy app` (69 source files), `pytest -q` 148 passed. Merged via PR #34.
 - 2027-01-01: AURA-052 completed on `feat/AURA-052-chunking-retrieval`. Added bounded overlapping chunking, document indexing with page/section metadata, and actor-scoped SQLite FTS5 retrieval (ADR-008, no pgvector service). Checks: `ruff check`, `ruff format --check`, `mypy app` (72 source files), `pytest -q` 151 passed. Merged via PR #35.
-- 2027-01-01: AURA-053 completed on `feat/AURA-053-document-qa`. Added `POST /api/v1/documents/qa` returning answers grounded in FTS5 chunks with file/page/section citations and actor scoping. Checks: `ruff check`, `ruff format --check`, `mypy app` (75 source files), `pytest -q` 154 passed. M5 complete.
+- 2027-01-01: AURA-053 completed on `feat/AURA-053-document-qa`. Added `POST /api/v1/documents/qa` returning answers grounded in FTS5 chunks with file/page/section citations and actor scoping. Checks: `ruff check`, `ruff format --check`, `mypy app` (75 source files), `pytest -q` 154 passed. M5 complete. Merged via PR #36.
+- 2027-01-01: AURA-060 completed on `feat/AURA-060-e2e-tests`. Added Playwright config and E2E specs covering dashboard navigation and create-task → run-list → run-detail flow; added `e2e` CI job and documented commands. Checks: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:e2e` → 2 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
