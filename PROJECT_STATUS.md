@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-061 — Production build/deployment guide (Done)
+- Current task: AURA-062 — Rate limits, quotas, retention (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-061-deployment-guide
+- Current branch: feat/AURA-062-limits-retention
 
 ## Milestones
 | Milestone | Status |
@@ -57,7 +57,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-052 completed on `feat/AURA-052-chunking-retrieval`. Added bounded overlapping chunking, document indexing with page/section metadata, and actor-scoped SQLite FTS5 retrieval (ADR-008, no pgvector service). Checks: `ruff check`, `ruff format --check`, `mypy app` (72 source files), `pytest -q` 151 passed. Merged via PR #35.
 - 2027-01-01: AURA-053 completed on `feat/AURA-053-document-qa`. Added `POST /api/v1/documents/qa` returning answers grounded in FTS5 chunks with file/page/section citations and actor scoping. Checks: `ruff check`, `ruff format --check`, `mypy app` (75 source files), `pytest -q` 154 passed. M5 complete. Merged via PR #36.
 - 2027-01-01: AURA-060 completed on `feat/AURA-060-e2e-tests`. Added Playwright config and E2E specs covering dashboard navigation and create-task → run-list → run-detail flow; added `e2e` CI job and documented commands. Checks: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:e2e` → 2 passed. Merged via PR #37.
-- 2027-01-01: AURA-061 completed on `feat/AURA-061-deployment-guide`. Added `docs/DEPLOYMENT.md` with backend/frontend production steps, env vars, health checks, optional Postgres note, checklist, and known limitations; linked from `README.md`.
+- 2027-01-01: AURA-061 completed on `feat/AURA-061-deployment-guide`. Added `docs/DEPLOYMENT.md` with backend/frontend production steps, env vars, health checks, optional Postgres note, checklist, and known limitations; linked from `README.md`. Merged via PR #38.
+- 2027-01-01: AURA-062 completed on `feat/AURA-062-limits-retention`. Added `RateLimiter`/`QuotaConfig` enforcing 10 run creations and 10 uploads per minute per actor (429 + Retry-After), plus `purge_expired_data` retention CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (77 source files), `pytest -q` 157 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.

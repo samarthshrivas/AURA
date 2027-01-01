@@ -2,9 +2,10 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 
 from app.core.database import connect
+from app.core.limits import enforce_rate_limit, quotas
 from app.core.security import Actor, get_current_actor
 from app.core.upload import UploadValidationError, validate_upload
 from app.repositories import documents as document_repo
@@ -15,8 +16,9 @@ CurrentActor = Annotated[Actor, Depends(get_current_actor)]
 
 @router.post("", status_code=201)
 async def upload_document(
-    file: Annotated[UploadFile, File()], actor: CurrentActor
+    http_request: Request, file: Annotated[UploadFile, File()], actor: CurrentActor
 ) -> dict[str, object]:
+    enforce_rate_limit(http_request, actor, "upload", quotas.max_uploads_per_minute)
     content = await file.read()
     filename = file.filename or ""
     try:
