@@ -37,7 +37,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 ## M3 — Orchestration
 | ID | Task | Priority | Status | Acceptance |
 |---|---|---:|---|---|
-| AURA-030 | LangGraph workflow and typed state | P0 | Backlog | Bounded, testable graph |
+| AURA-030 | LangGraph workflow and typed state | P0 | Done | Bounded, testable graph |
 | AURA-031 | Allowlisted tool registry | P0 | Backlog | Schemas, permissions, timeouts, audit |
 | AURA-032 | Planner/researcher/synthesizer/verifier nodes | P1 | Backlog | Defined node contracts |
 | AURA-033 | Checkpoint and resume | P1 | Backlog | Interrupted run resumes correctly |
