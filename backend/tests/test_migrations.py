@@ -17,6 +17,7 @@ EXPECTED_TABLES = {
     "evidence",
     "artifacts",
     "approvals",
+    "run_checkpoints",
     "schema_migrations",
 }
 
@@ -32,16 +33,16 @@ def test_apply_migrations_creates_all_tables(tmp_path) -> None:
             ).fetchall()
         }
 
-    assert applied == ["0001_initial"]
+    assert applied == ["0001_initial", "0002_checkpoints"]
     assert EXPECTED_TABLES.issubset(tables)
 
 
 def test_apply_migrations_is_idempotent(tmp_path) -> None:
     db_file = tmp_path / "aura.db"
     with connect(f"sqlite:///{db_file.as_posix()}") as connection:
-        assert apply_migrations(connection) == ["0001_initial"]
+        assert apply_migrations(connection) == ["0001_initial", "0002_checkpoints"]
         assert apply_migrations(connection) == []
-        assert get_applied_migrations(connection) == ["0001_initial"]
+        assert get_applied_migrations(connection) == ["0001_initial", "0002_checkpoints"]
 
 
 def test_foreign_keys_are_enforced(tmp_path) -> None:

@@ -1,9 +1,11 @@
 """AgentRunner interface and LangGraph implementation (ADR-003)."""
 
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from typing import cast
 
 from langgraph.graph import END, StateGraph
+from langgraph.graph.state import CompiledStateGraph
 
 from app.agents.nodes import (
     AgentDependencies,
@@ -27,21 +29,26 @@ class AgentRunner(ABC):
 class LangGraphAgentRunner(AgentRunner):
     """Bounded LangGraph workflow: validate -> plan -> research -> synthesize -> verify."""
 
+    NODE_ORDER = ("validate", "planner", "researcher", "synthesizer", "verifier")
+
     def __init__(self, deps: AgentDependencies) -> None:
         self._deps = deps
+        self._graph = self._compile(entry_point="validate")
+
+    def _compile(self, entry_point: str) -> CompiledStateGraph[ResearchState, None, ResearchState]:
         graph = StateGraph(ResearchState)
         graph.add_node("validate", self._validate)
         graph.add_node("planner", self._planner)
         graph.add_node("researcher", self._researcher)
         graph.add_node("synthesizer", self._synthesizer)
         graph.add_node("verifier", self._verifier)
-        graph.set_entry_point("validate")
+        graph.set_entry_point(entry_point)
         graph.add_edge("validate", "planner")
         graph.add_edge("planner", "researcher")
         graph.add_edge("researcher", "synthesizer")
         graph.add_edge("synthesizer", "verifier")
         graph.add_edge("verifier", END)
-        self._graph = graph.compile()
+        return graph.compile()
 
     def _validate(self, state: ResearchState) -> ResearchState:
         objective = state.get("objective", "").strip()
@@ -71,3 +78,23 @@ class LangGraphAgentRunner(AgentRunner):
 
     def run(self, state: ResearchState) -> ResearchState:
         return cast(ResearchState, self._graph.invoke(state))
+
+    def run_from(self, state: ResearchState, start_node: str) -> ResearchState:
+        """Resume execution starting at a specific node."""
+        if start_node not in self.NODE_ORDER:
+            raise ValueError(f"unknown graph node: {start_node}")
+        graph = self._compile(entry_point=start_node)
+        return cast(ResearchState, graph.invoke(state))
+
+    def run_with_checkpoints(
+        self,
+        state: ResearchState,
+        save_checkpoint: Callable[[str, ResearchState], None],
+    ) -> ResearchState:
+        """Execute the graph, persisting state after each node for resume."""
+        current = dict(state)
+        for update in self._graph.stream(state, stream_mode="updates"):
+            for node_name, node_state in update.items():
+                current.update(node_state)
+                save_checkpoint(node_name, cast(ResearchState, current))
+        return cast(ResearchState, current)
