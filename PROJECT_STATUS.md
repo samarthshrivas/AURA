@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-040 — Human approval workflow (Done)
+- Current task: AURA-041 — Retry/idempotency (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-040-approval-workflow
+- Current branch: feat/AURA-041-retry-idempotency
 
 ## Milestones
 | Milestone | Status |
@@ -47,7 +47,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-033 completed on `feat/AURA-033-checkpoint-resume`. Added migration `0002_checkpoints`, typed state JSON serialization, checkpoint repository, `run_from`/`run_with_checkpoints`, and `resume_run`. Checks: `ruff check`, `ruff format --check`, `mypy app` (53 source files), `pytest -q` 103 passed. Merged via PR #25.
 - 2027-01-01: AURA-034 completed on `feat/AURA-034-run-budgets`. Added `BudgetTracker` enforcing step, source, time, and usage limits with explicit stop reasons wired into `LangGraphAgentRunner`. Checks: `ruff check`, `ruff format --check`, `mypy app` (54 source files), `pytest -q` 107 passed. Merged via PR #26.
 - 2027-01-01: AURA-035 completed on `feat/AURA-035-mcp-adapter`. Added `MCPClientAdapter` with configured server allowlist, tool allowlist, SSRF-checked default transport, and env config. Fixed nondeterministic checkpoint/artifact ordering by using `rowid`. Checks: `ruff check`, `ruff format --check`, `mypy app` (55 source files), `pytest -q` 112 passed. M3 complete. Merged via PR #27.
-- 2027-01-01: AURA-040 completed on `feat/AURA-040-approval-workflow`. Added approval schemas/repository/API and `execute_with_approval` enforcing exact action, target, arguments hash, user, and expiry at execution time. Checks: `ruff check`, `ruff format --check`, `mypy app` (59 source files), `pytest -q` 117 passed.
+- 2027-01-01: AURA-040 completed on `feat/AURA-040-approval-workflow`. Added approval schemas/repository/API and `execute_with_approval` enforcing exact action, target, arguments hash, user, and expiry at execution time. Checks: `ruff check`, `ruff format --check`, `mypy app` (59 source files), `pytest -q` 117 passed. Merged via PR #28.
+- 2027-01-01: AURA-041 completed on `feat/AURA-041-retry-idempotency`. Added `retry_transient` with bounded exponential backoff and `execute_idempotent` backed by migration `0003_idempotency`. Checks: `ruff check`, `ruff format --check`, `mypy app` (61 source files), `pytest -q` 122 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
