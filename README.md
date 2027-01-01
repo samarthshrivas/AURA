@@ -70,6 +70,9 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | GET | `/api/v1/runs/{run_id}/events` | SSE stream of persisted events; replay via `Last-Event-ID` or `?after=` |
 | GET | `/api/v1/runs/{run_id}/report` | Citation-backed report (404 until generated) |
 | GET | `/api/v1/runs/{run_id}/sources` | Normalized sources and evidence snippets |
+| GET | `/api/v1/approvals/{approval_id}` | Persisted approval status |
+| POST | `/api/v1/approvals/{approval_id}/approve` | Grant approval (server-verified at execution) |
+| POST | `/api/v1/approvals/{approval_id}/reject` | Reject approval |
 
 CORS is restricted to `CORS_ORIGINS` (default `http://127.0.0.1:3000,http://localhost:3000`).
 Authentication is deferred; `AURA_DEV_USER_ID` / `AURA_DEV_WORKSPACE_ID` define the
