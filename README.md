@@ -96,10 +96,17 @@ Tables: `users`, `workspaces`, `research_runs`, `run_events`, `research_steps`,
 `sources`, `evidence`, `artifacts`, `approvals`, plus `schema_migrations`.
 
 ### Environment configuration
-Copy `.env.example` to `.env` (never commit `.env`) and adjust as needed. The backend
-validates settings on load and raises a `ConfigError` listing every invalid variable:
-`AURA_ENV`, `LOG_LEVEL`, `DATABASE_URL`, `REQUEST_TIMEOUT_SECONDS`, `CORS_ORIGINS`,
-and optional `LLM_API_KEY` / `SEARCH_API_KEY`.
+Copy `.env.example` to `backend/.env` (never commit `.env`) and adjust as needed. The
+backend loads `backend/.env` on startup without overriding existing environment
+variables, and validates settings on load, raising a `ConfigError` listing every
+invalid variable: `AURA_ENV`, `LOG_LEVEL`, `DATABASE_URL`, `REQUEST_TIMEOUT_SECONDS`,
+`CORS_ORIGINS`, `LLM_PROVIDER`, `NVIDIA_MODEL`, and optional provider keys.
+
+### LLM provider
+Set `LLM_PROVIDER=nvidia`, `NVIDIA_MODEL` (default
+`nvidia/nemotron-3.5-super-vl-120b-a12b`), and `NVIDIA_API_KEY` in `backend/.env` or
+the environment. The key stays on the backend only. With `LLM_PROVIDER=mock` (default)
+or no key, deterministic mock providers are used so tests need no credentials.
 
 ### Frontend (Next.js)
 ```bash

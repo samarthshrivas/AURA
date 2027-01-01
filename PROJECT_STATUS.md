@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-024 — Source/evidence storage (Done)
+- Current task: NVIDIA LLM provider adapter (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-024-evidence-storage
+- Current branch: feat/AURA-020-nvidia-provider
 
 ## Milestones
 | Milestone | Status |
@@ -36,7 +36,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-021 completed on `feat/AURA-021-plan-generation`. Added `ResearchPlan`/`PlanStep` schemas with unique step keys and `generate_plan` bounded by `max_steps` and `MAX_PLAN_STEPS`. Checks: `ruff check`, `ruff format --check`, `mypy app` (30 source files), `pytest -q` 43 passed. Merged via PR #14.
 - 2027-01-01: AURA-022 completed on `feat/AURA-022-search-adapter`. Added URL normalization, content hashing, deduplicated source persistence, and actor-scoped source listing. Checks: `ruff check`, `ruff format --check`, `mypy app` (34 source files), `pytest -q` 46 passed. Merged via PR #15.
 - 2027-01-01: AURA-023 completed on `feat/AURA-023-safe-page-reader`. Added SSRF-safe reader with scheme/host/DNS/IP checks, manual redirect re-validation, timeout, size/content-type limits, and HTML text extraction. Checks: `ruff check`, `ruff format --check`, `mypy app` (36 source files), `pytest -q` 68 passed. Merged via PR #16.
-- 2027-01-01: AURA-024 completed on `feat/AURA-024-evidence-storage`. Added `EvidenceRecord` schema, evidence repository with actor-scoped listing, and `store_evidence_from_sources` with deduplication. Checks: `ruff check`, `ruff format --check`, `mypy app` (39 source files), `pytest -q` 70 passed.
+- 2027-01-01: AURA-024 completed on `feat/AURA-024-evidence-storage`. Added `EvidenceRecord` schema, evidence repository with actor-scoped listing, and `store_evidence_from_sources` with deduplication. Checks: `ruff check`, `ruff format --check`, `mypy app` (39 source files), `pytest -q` 70 passed. Merged via PR #17.
+- 2027-01-01: NVIDIA provider wired on `feat/AURA-020-nvidia-provider` per user request. Added `NVIDIALLMProvider` (stdlib HTTP to NVIDIA NIM chat completions), `LLM_PROVIDER`/`NVIDIA_MODEL`/`NVIDIA_API_KEY` settings with validation, stdlib `backend/.env` loader, and factory selection. Key stored only in gitignored `backend/.env`; documented setup in `README.md` and `.env.example`. Checks: `ruff check`, `ruff format --check`, `mypy app` (40 source files), `pytest -q` 75 passed; live call to `nvidia/nemotron-3.5-super-vl-120b-a12b` returned `OK`.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
