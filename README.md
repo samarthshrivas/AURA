@@ -59,7 +59,19 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 Health check: `GET http://127.0.0.1:8000/health` (also `/api/v1/health`) returns
 `{"status":"ok","service":"aura-backend","version":"0.1.0"}`.
+Readiness check: `GET /api/v1/health/ready` verifies database connectivity.
 Tests: `cd backend && python -m pytest -q`
+
+### Database (local default: on-demand SQLite)
+No database service is required for local development. The backend opens a SQLite
+file on demand at `DATABASE_URL` (default `sqlite:///./data/aura.db`), creating the
+parent directory and file automatically. Override with an environment variable:
+```bash
+# PowerShell
+$env:DATABASE_URL = "sqlite:///./data/my-run.db"
+```
+`docker-compose.yml` defines an optional PostgreSQL service for future use; Docker
+is not started or required by the default workflow.
 
 ### Frontend (Next.js)
 ```bash

@@ -6,7 +6,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 | ID | Task | Priority | Status | Acceptance |
 |---|---|---:|---|---|
 | AURA-001 | Inspect environment and scaffold monorepo | P0 | Done | Preserve existing files; create base frontend/backend |
-| AURA-002 | Docker Compose and PostgreSQL | P0 | Backlog | DB starts with health check; env-based config |
+| AURA-002 | Docker Compose and PostgreSQL | P0 | Done | DB starts with health check; env-based config (SQLite on-demand default; optional Postgres compose) |
 | AURA-003 | Env validation and `.env.example` | P0 | Backlog | Clear missing-config errors; no secrets committed |
 | AURA-004 | Lint, format, type-check, tests | P1 | Backlog | Documented commands pass |
 | AURA-005 | CI workflow | P1 | Backlog | CI runs frontend/backend checks |

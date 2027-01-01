@@ -18,6 +18,9 @@ MVP tools are read-only. Any future external side effect requires explicit persi
 ## ADR-006 — Provider adapters and mock mode (Accepted)
 LLM and search providers are interfaces with mock implementations. No provider-specific code in domain logic or frontend.
 
+## ADR-007 — On-demand SQLite for local development (Accepted)
+Use SQLite via Python's stdlib `sqlite3` as the default local database, opened on demand with no external service. Keep `docker-compose.yml` for an optional PostgreSQL service when a real DB server is needed. Rationale: lightweight, zero-setup local runs without starting Docker; keeps dependencies minimal. Migrations and schema ownership are addressed in AURA-010.
+
 ## To decide later
 - Initial LLM provider/model.
 - Search provider and API terms/limits.

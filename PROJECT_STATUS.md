@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M0 — Repository foundation
-- Current task: AURA-001 — Inspect environment and scaffold repository (Done)
+- Current task: AURA-002 — Docker Compose and PostgreSQL (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-001-repository-foundation
+- Current branch: feat/AURA-002-lightweight-database
 
 ## Milestones
 | Milestone | Status |
@@ -20,7 +20,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 ## Work log
 - YYYY-MM-DD: Planning files created; implementation not started.
-- 2027-01-01: AURA-001 completed on `feat/AURA-001-repository-foundation`. Verified environment (Node v22.13.0, npm 10.9.2, Python 3.11.0, pytest 9.1.1, FastAPI 0.133.1, Docker 28.3.2). Scaffolded minimal Next.js 16.5.3 App Router + TypeScript + Tailwind frontend in `frontend/` and FastAPI backend with typed JSON health endpoint in `backend/`. Preserved all existing files; documented local run commands in `README.md`. Checks: backend `pytest -q` 2 passed; frontend `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP checks `/health` and `/` returned 200.
+- 2027-01-01: AURA-001 completed on `feat/AURA-001-repository-foundation`. Verified environment (Node v22.13.0, npm 10.9.2, Python 3.11.0, pytest 9.1.1, FastAPI 0.133.1, Docker 28.3.2). Scaffolded minimal Next.js 16.5.3 App Router + TypeScript + Tailwind frontend in `frontend/` and FastAPI backend with typed JSON health endpoint in `backend/`. Preserved all existing files; documented local run commands in `README.md`. Checks: backend `pytest -q` 2 passed; frontend `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP checks `/health` and `/` returned 200. Merged via PR #1.
+- 2027-01-01: AURA-002 completed on `feat/AURA-002-lightweight-database` per user direction (no Docker execution; lightweight on-demand DB). Added stdlib `sqlite3` on-demand connection with `DATABASE_URL` env config (default `sqlite:///./data/aura.db`), `/api/v1/health/ready` DB readiness endpoint, and optional `docker-compose.yml` PostgreSQL service (not started). Recorded ADR-007. Checks: `python -m pytest -q` 10 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
