@@ -51,7 +51,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 | AURA-041 | Retry/idempotency | P0 | Done | Transient retries; no duplicate side effects |
 | AURA-042 | Prompt-injection defenses/tests | P0 | Done | Retrieved content stays untrusted |
 | AURA-043 | Structured logs and trace IDs | P1 | Done | Correlated run/step events |
-| AURA-044 | Evaluation dataset/runner | P1 | Backlog | Reproducible quality and citation metrics |
+| AURA-044 | Evaluation dataset/runner | P1 | Done | Reproducible quality and citation metrics |
 
 ## M5 — File knowledge
 | ID | Task | Priority | Status | Acceptance |
