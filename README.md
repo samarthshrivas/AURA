@@ -144,6 +144,13 @@ npm run build
 ```
 Format backend code with `python -m ruff format .` in `backend/`.
 
+Browser E2E (requires backend running on `127.0.0.1:8000` and Playwright Chromium):
+```bash
+npx playwright install chromium   # once
+cd frontend
+npm run test:e2e
+```
+
 ## MVP acceptance
 - Create/list/view/cancel research runs.
 - Persist plans, steps, events, sources, and report artifacts.
