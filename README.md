@@ -73,6 +73,9 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | GET | `/api/v1/approvals/{approval_id}` | Persisted approval status |
 | POST | `/api/v1/approvals/{approval_id}/approve` | Grant approval (server-verified at execution) |
 | POST | `/api/v1/approvals/{approval_id}/reject` | Reject approval |
+| POST | `/api/v1/documents` | Upload PDF/DOCX/TXT/Markdown (multipart, ≤5 MB) |
+| GET | `/api/v1/documents`, `/api/v1/documents/{id}` | List/get owned documents |
+| POST | `/api/v1/documents/qa` | Document-grounded Q&A with file/page/section citations |
 
 CORS is restricted to `CORS_ORIGINS` (default `http://127.0.0.1:3000,http://localhost:3000`).
 Authentication is deferred; `AURA_DEV_USER_ID` / `AURA_DEV_WORKSPACE_ID` define the
