@@ -106,7 +106,8 @@ cd frontend
 npm ci
 npm run dev
 ```
-Open `http://127.0.0.1:3000`.
+Open `http://127.0.0.1:3000`. Set `NEXT_PUBLIC_API_BASE_URL` (default
+`http://127.0.0.1:8000`) if the backend runs elsewhere.
 
 ## Checks
 Run from the repository root:

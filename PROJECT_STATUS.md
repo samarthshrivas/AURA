@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-015 — Run create/list/get/cancel API (Done)
+- Current task: AURA-013 — Research task creation form (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-015-runs-api
+- Current branch: feat/AURA-013-task-form
 
 ## Milestones
 | Milestone | Status |
@@ -28,7 +28,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-010 completed on `feat/AURA-010-data-model`. Added domain enums, versioned idempotent SQLite migration `0001_initial` covering all DATA_MODEL tables, and `python -m app.repositories.migrate` CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (15 source files), `pytest -q` 18 passed; CLI applied migration once then reported up to date. Merged via PR #6.
 - 2027-01-01: AURA-011 completed on `feat/AURA-011-health-version`. Added `/api/v1/version`, documented all current endpoints in `README.md`, enabled narrow CORS from `CORS_ORIGINS`. Checks: `ruff check`, `ruff format --check`, `mypy app`, `pytest -q` 21 passed. Merged via PR #7.
 - 2027-01-01: AURA-012 completed on `feat/AURA-012-frontend-shell`. Added responsive `AppShell`/`SiteHeader` with accessible navigation, dashboard landing page, and placeholder `/runs` and `/tasks/new` routes. Checks: `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP 200 on `/`, `/runs`, `/tasks/new`. Merged via PR #8.
-- 2027-01-01: AURA-015 completed on `feat/AURA-015-runs-api`. Added typed run schemas, actor-scoped SQLite repository, `POST/GET /api/v1/runs`, `GET /api/v1/runs/{id}`, `POST /api/v1/runs/{id}/cancel`, startup migrations/actor bootstrap, and documented endpoints. Checks: `ruff check`, `ruff format --check`, `mypy app` (19 source files), `pytest -q` 28 passed.
+- 2027-01-01: AURA-015 completed on `feat/AURA-015-runs-api`. Added typed run schemas, actor-scoped SQLite repository, `POST/GET /api/v1/runs`, `GET /api/v1/runs/{id}`, `POST /api/v1/runs/{id}/cancel`, startup migrations/actor bootstrap, and documented endpoints. Checks: `ruff check`, `ruff format --check`, `mypy app` (19 source files), `pytest -q` 28 passed. Merged via PR #9.
+- 2027-01-01: AURA-013 completed on `feat/AURA-013-task-form`. Added typed API client, run types, pure form validation, and `TaskCreateForm` with loading/validation/error/success states wired to `POST /api/v1/runs`. Checks: `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP `/tasks/new` 200 with form.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
