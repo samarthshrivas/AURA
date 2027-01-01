@@ -103,6 +103,15 @@ python -m app.repositories.migrate
 Tables: `users`, `workspaces`, `research_runs`, `run_events`, `research_steps`,
 `sources`, `evidence`, `artifacts`, `approvals`, plus `schema_migrations`.
 
+### Limits and retention
+Server-side rate limits apply to run creation and uploads (10/minute per actor by
+default, HTTP 429 with `Retry-After`). Retention cleanup removes events,
+checkpoints, and runs older than 30 days:
+```bash
+cd backend
+python -m app.services.retention
+```
+
 ### Environment configuration
 Copy `.env.example` to `backend/.env` (never commit `.env`) and adjust as needed. The
 backend loads `backend/.env` on startup without overriding existing environment

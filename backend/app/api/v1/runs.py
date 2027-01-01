@@ -3,9 +3,10 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from app.core.database import connect
+from app.core.limits import enforce_rate_limit, quotas
 from app.core.security import Actor, get_current_actor
 from app.domain.enums import EventType, RunStatus
 from app.repositories import events as event_repo
@@ -23,7 +24,8 @@ CurrentActor = Annotated[Actor, Depends(get_current_actor)]
 
 
 @router.post("", response_model=RunSummary, status_code=status.HTTP_201_CREATED)
-def create_run(request: CreateRunRequest, actor: CurrentActor) -> RunSummary:
+def create_run(http_request: Request, request: CreateRunRequest, actor: CurrentActor) -> RunSummary:
+    enforce_rate_limit(http_request, actor, "create_run", quotas.max_runs_per_minute)
     run_id = str(uuid.uuid4())
     with connect() as connection:
         run_repo.ensure_actor(connection, actor)
