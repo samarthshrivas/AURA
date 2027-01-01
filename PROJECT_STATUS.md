@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-041 — Retry/idempotency (Done)
+- Current task: AURA-042 — Prompt-injection defenses/tests (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-041-retry-idempotency
+- Current branch: feat/AURA-042-prompt-injection
 
 ## Milestones
 | Milestone | Status |
@@ -48,7 +48,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-034 completed on `feat/AURA-034-run-budgets`. Added `BudgetTracker` enforcing step, source, time, and usage limits with explicit stop reasons wired into `LangGraphAgentRunner`. Checks: `ruff check`, `ruff format --check`, `mypy app` (54 source files), `pytest -q` 107 passed. Merged via PR #26.
 - 2027-01-01: AURA-035 completed on `feat/AURA-035-mcp-adapter`. Added `MCPClientAdapter` with configured server allowlist, tool allowlist, SSRF-checked default transport, and env config. Fixed nondeterministic checkpoint/artifact ordering by using `rowid`. Checks: `ruff check`, `ruff format --check`, `mypy app` (55 source files), `pytest -q` 112 passed. M3 complete. Merged via PR #27.
 - 2027-01-01: AURA-040 completed on `feat/AURA-040-approval-workflow`. Added approval schemas/repository/API and `execute_with_approval` enforcing exact action, target, arguments hash, user, and expiry at execution time. Checks: `ruff check`, `ruff format --check`, `mypy app` (59 source files), `pytest -q` 117 passed. Merged via PR #28.
-- 2027-01-01: AURA-041 completed on `feat/AURA-041-retry-idempotency`. Added `retry_transient` with bounded exponential backoff and `execute_idempotent` backed by migration `0003_idempotency`. Checks: `ruff check`, `ruff format --check`, `mypy app` (61 source files), `pytest -q` 122 passed.
+- 2027-01-01: AURA-041 completed on `feat/AURA-041-retry-idempotency`. Added `retry_transient` with bounded exponential backoff and `execute_idempotent` backed by migration `0003_idempotency`. Checks: `ruff check`, `ruff format --check`, `mypy app` (61 source files), `pytest -q` 122 passed. Merged via PR #29.
+- 2027-01-01: AURA-042 completed on `feat/AURA-042-prompt-injection`. Added injection pattern detection, untrusted evidence delimiting/bounding, and `build_grounded_prompt` wired into report generation. Checks: `ruff check`, `ruff format --check`, `mypy app` (62 source files), `pytest -q` 127 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
