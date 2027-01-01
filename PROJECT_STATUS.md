@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-014 — Run list/detail pages (Done)
+- Current task: AURA-016 — Persisted SSE event stream (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-014-run-pages
+- Current branch: feat/AURA-016-sse-events
 
 ## Milestones
 | Milestone | Status |
@@ -30,7 +30,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-012 completed on `feat/AURA-012-frontend-shell`. Added responsive `AppShell`/`SiteHeader` with accessible navigation, dashboard landing page, and placeholder `/runs` and `/tasks/new` routes. Checks: `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP 200 on `/`, `/runs`, `/tasks/new`. Merged via PR #8.
 - 2027-01-01: AURA-015 completed on `feat/AURA-015-runs-api`. Added typed run schemas, actor-scoped SQLite repository, `POST/GET /api/v1/runs`, `GET /api/v1/runs/{id}`, `POST /api/v1/runs/{id}/cancel`, startup migrations/actor bootstrap, and documented endpoints. Checks: `ruff check`, `ruff format --check`, `mypy app` (19 source files), `pytest -q` 28 passed. Merged via PR #9.
 - 2027-01-01: AURA-013 completed on `feat/AURA-013-task-form`. Added typed API client, run types, pure form validation, and `TaskCreateForm` with loading/validation/error/success states wired to `POST /api/v1/runs`. Checks: `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP `/tasks/new` 200 with form. Merged via PR #10.
-- 2027-01-01: AURA-014 completed on `feat/AURA-014-run-pages`. Added `RunList` and `RunDetailView` with loading/empty/error/success states, cancel controls, and `/runs/[id]` route. Checks: `npm run lint`, `npm run typecheck`, `npm run build` passed; live end-to-end HTTP: created run via API, `/runs` and `/runs/{id}` returned 200, cancel returned `cancelled`.
+- 2027-01-01: AURA-014 completed on `feat/AURA-014-run-pages`. Added `RunList` and `RunDetailView` with loading/empty/error/success states, cancel controls, and `/runs/[id]` route. Checks: `npm run lint`, `npm run typecheck`, `npm run build` passed; live end-to-end HTTP: created run via API, `/runs` and `/runs/{id}` returned 200, cancel returned `cancelled`. Merged via PR #11.
+- 2027-01-01: AURA-016 completed on `feat/AURA-016-sse-events`. Added persisted event repository, initial `run.status` event on creation, and `GET /api/v1/runs/{id}/events` SSE stream with `Last-Event-ID`/`?after=` replay and actor scoping. Checks: `ruff check`, `ruff format --check`, `mypy app` (22 source files), `pytest -q` 33 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.

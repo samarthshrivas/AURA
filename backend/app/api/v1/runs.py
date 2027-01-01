@@ -7,7 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.core.database import connect
 from app.core.security import Actor, get_current_actor
-from app.domain.enums import RunStatus
+from app.domain.enums import EventType, RunStatus
+from app.repositories import events as event_repo
 from app.repositories import runs as run_repo
 from app.schemas.runs import (
     CancelRunResponse,
@@ -26,7 +27,11 @@ def create_run(request: CreateRunRequest, actor: CurrentActor) -> RunSummary:
     run_id = str(uuid.uuid4())
     with connect() as connection:
         run_repo.ensure_actor(connection, actor)
-        return run_repo.insert_run(connection, run_id, actor, request)
+        summary = run_repo.insert_run(connection, run_id, actor, request)
+        event_repo.append_event(
+            connection, run_id, EventType.RUN_STATUS, {"status": RunStatus.QUEUED.value}
+        )
+        return summary
 
 
 @router.get("", response_model=RunListResponse)

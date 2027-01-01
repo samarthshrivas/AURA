@@ -20,7 +20,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 | AURA-013 | Research task creation form | P0 | Done | Validated form calls API |
 | AURA-014 | Run list/detail pages | P0 | Done | Loading, empty, error, success states |
 | AURA-015 | Run create/list/get/cancel API | P0 | Done | Contract and integration tests |
-| AURA-016 | Persisted SSE event stream | P1 | Backlog | Reconnect replays missed events |
+| AURA-016 | Persisted SSE event stream | P1 | Done | Reconnect replays missed events |
 
 ## M2 — Research workflow
 | ID | Task | Priority | Status | Acceptance |
