@@ -1,16 +1,16 @@
 # AURA Project Status
 Only record verified facts. Update at the beginning and end of each implementation session.
 
-- Overall status: In progress
+- Overall status: M0 complete (pending CI verification on GitHub)
 - Current milestone: M0 — Repository foundation
-- Current task: AURA-004 — Lint, format, type-check, tests (Done)
+- Current task: AURA-005 — CI workflow (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-004-quality-checks
+- Current branch: feat/AURA-005-ci-workflow
 
 ## Milestones
 | Milestone | Status |
 |---|---|
-| M0 — Foundation | In Progress |
+| M0 — Foundation | Done |
 | M1 — App shell and API | Not started |
 | M2 — Research workflow | Not started |
 | M3 — Agent orchestration | Not started |
@@ -23,7 +23,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-001 completed on `feat/AURA-001-repository-foundation`. Verified environment (Node v22.13.0, npm 10.9.2, Python 3.11.0, pytest 9.1.1, FastAPI 0.133.1, Docker 28.3.2). Scaffolded minimal Next.js 16.5.3 App Router + TypeScript + Tailwind frontend in `frontend/` and FastAPI backend with typed JSON health endpoint in `backend/`. Preserved all existing files; documented local run commands in `README.md`. Checks: backend `pytest -q` 2 passed; frontend `npm run lint`, `npm run typecheck`, `npm run build` passed; live HTTP checks `/health` and `/` returned 200. Merged via PR #1.
 - 2027-01-01: AURA-002 completed on `feat/AURA-002-lightweight-database` per user direction (no Docker execution; lightweight on-demand DB). Added stdlib `sqlite3` on-demand connection with `DATABASE_URL` env config (default `sqlite:///./data/aura.db`), `/api/v1/health/ready` DB readiness endpoint, and optional `docker-compose.yml` PostgreSQL service (not started). Recorded ADR-007. Checks: `python -m pytest -q` 10 passed. Merged via PR #2.
 - 2027-01-01: AURA-003 completed on `feat/AURA-003-env-validation`. Added typed `Settings` with `ConfigError` reporting all invalid/missing env values, committed `.env.example` with no secrets, documented env config in `README.md`. Checks: `python -m pytest -q` 15 passed. Merged via PR #3.
-- 2027-01-01: AURA-004 completed on `feat/AURA-004-quality-checks`. Configured ruff (lint/format) and strict mypy in `backend/pyproject.toml`, added to `requirements-dev.txt`, documented all backend/frontend check commands in `README.md`. Checks: `ruff check`, `ruff format --check`, `mypy app`, `pytest -q` (15 passed), frontend `lint`/`typecheck`/`build` all passed.
+- 2027-01-01: AURA-004 completed on `feat/AURA-004-quality-checks`. Configured ruff (lint/format) and strict mypy in `backend/pyproject.toml`, added to `requirements-dev.txt`, documented all backend/frontend check commands in `README.md`. Checks: `ruff check`, `ruff format --check`, `mypy app`, `pytest -q` (15 passed), frontend `lint`/`typecheck`/`build` all passed. Merged via PR #4.
+- 2027-01-01: AURA-005 completed on `feat/AURA-005-ci-workflow`. Added `.github/workflows/ci.yml` running backend (ruff check/format, mypy, pytest) and frontend (lint, typecheck, build) checks on push/PR. M0 exit criteria met locally; GitHub Actions run pending verification.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
