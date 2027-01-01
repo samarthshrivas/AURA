@@ -3,6 +3,7 @@
 import sqlite3
 import uuid
 
+from app.core.prompt_safety import build_grounded_prompt
 from app.providers.base import LLMProvider
 from app.repositories import artifacts as artifact_repo
 from app.schemas.evidence import EvidenceRecord
@@ -27,7 +28,9 @@ def generate_report(
         source = source_by_id[item.source_id]
         title = source.title or f"Source {index}"
         body = llm.generate(
-            f"Write one evidence-backed sentence about '{title}' using: {item.snippet}",
+            build_grounded_prompt(
+                f"Write one evidence-backed sentence about '{title}'", [item.snippet]
+            ),
             max_tokens=200,
         ).text
         citation = Citation(
