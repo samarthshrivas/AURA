@@ -19,6 +19,9 @@ EXPECTED_TABLES = {
     "approvals",
     "run_checkpoints",
     "idempotency_keys",
+    "documents",
+    "document_chunks",
+    "document_chunks_fts",
     "schema_migrations",
 }
 
@@ -34,7 +37,7 @@ def test_apply_migrations_creates_all_tables(tmp_path) -> None:
             ).fetchall()
         }
 
-    assert applied == ["0001_initial", "0002_checkpoints", "0003_idempotency"]
+    assert applied == ["0001_initial", "0002_checkpoints", "0003_idempotency", "0004_documents"]
     assert EXPECTED_TABLES.issubset(tables)
 
 
@@ -45,12 +48,14 @@ def test_apply_migrations_is_idempotent(tmp_path) -> None:
             "0001_initial",
             "0002_checkpoints",
             "0003_idempotency",
+            "0004_documents",
         ]
         assert apply_migrations(connection) == []
         assert get_applied_migrations(connection) == [
             "0001_initial",
             "0002_checkpoints",
             "0003_idempotency",
+            "0004_documents",
         ]
 
 
