@@ -21,6 +21,9 @@ LLM and search providers are interfaces with mock implementations. No provider-s
 ## ADR-007 — On-demand SQLite for local development (Accepted)
 Use SQLite via Python's stdlib `sqlite3` as the default local database, opened on demand with no external service. Keep `docker-compose.yml` for an optional PostgreSQL service when a real DB server is needed. Rationale: lightweight, zero-setup local runs without starting Docker; keeps dependencies minimal. Migrations and schema ownership are addressed in AURA-010.
 
+## ADR-008 — SQLite FTS5 for local document retrieval (Accepted)
+Use SQLite FTS5 full-text search over chunked documents instead of pgvector for local/on-demand knowledge retrieval. Rationale: no separate database service, no new dependencies, chunks retain document/page/section metadata, and retrieval is actor-scoped. pgvector can be introduced later if semantic similarity at scale is required.
+
 ## To decide later
 - Initial LLM provider/model.
 - Search provider and API terms/limits.

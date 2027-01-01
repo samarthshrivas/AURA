@@ -58,7 +58,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 |---|---|---:|---|---|
 | AURA-050 | Secure file upload | P1 | Done | Type/size checks and ownership |
 | AURA-051 | PDF/DOCX/TXT/Markdown parsing | P1 | Done | Errors handled safely |
-| AURA-052 | Chunking and pgvector retrieval | P1 | Backlog | Chunks retain source/page metadata |
+| AURA-052 | Chunking and pgvector retrieval | P1 | Done | Chunks retain source/page metadata (SQLite FTS5) |
 | AURA-053 | Document-grounded Q&A | P1 | Backlog | Answers cite file locations |
 
 ## M6 — Release
