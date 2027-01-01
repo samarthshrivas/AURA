@@ -33,7 +33,7 @@ def get_report_artifact(
         JOIN research_runs r ON r.id = a.run_id
         WHERE a.run_id = ? AND a.artifact_type = 'report'
           AND r.workspace_id = ? AND r.created_by_user_id = ?
-        ORDER BY a.created_at DESC, a.id DESC LIMIT 1
+        ORDER BY a.rowid DESC LIMIT 1
         """,
         (run_id, actor.workspace_id, actor.user_id),
     ).fetchone()
@@ -51,7 +51,7 @@ def get_report_created_at(
         JOIN research_runs r ON r.id = a.run_id
         WHERE a.run_id = ? AND a.artifact_type = 'report'
           AND r.workspace_id = ? AND r.created_by_user_id = ?
-        ORDER BY a.created_at DESC, a.id DESC LIMIT 1
+        ORDER BY a.rowid DESC LIMIT 1
         """,
         (run_id, actor.workspace_id, actor.user_id),
     ).fetchone()

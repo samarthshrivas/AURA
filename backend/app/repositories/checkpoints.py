@@ -29,7 +29,7 @@ def load_latest_checkpoint(
         SELECT c.node, c.state_json FROM run_checkpoints c
         JOIN research_runs r ON r.id = c.run_id
         WHERE c.run_id = ? AND r.workspace_id = ? AND r.created_by_user_id = ?
-        ORDER BY c.created_at DESC, c.id DESC LIMIT 1
+        ORDER BY c.rowid DESC LIMIT 1
         """,
         (run_id, actor.workspace_id, actor.user_id),
     ).fetchone()
