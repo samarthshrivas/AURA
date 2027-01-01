@@ -73,6 +73,12 @@ $env:DATABASE_URL = "sqlite:///./data/my-run.db"
 `docker-compose.yml` defines an optional PostgreSQL service for future use; Docker
 is not started or required by the default workflow.
 
+### Environment configuration
+Copy `.env.example` to `.env` (never commit `.env`) and adjust as needed. The backend
+validates settings on load and raises a `ConfigError` listing every invalid variable:
+`AURA_ENV`, `LOG_LEVEL`, `DATABASE_URL`, `REQUEST_TIMEOUT_SECONDS`, `CORS_ORIGINS`,
+and optional `LLM_API_KEY` / `SEARCH_API_KEY`.
+
 ### Frontend (Next.js)
 ```bash
 cd frontend
