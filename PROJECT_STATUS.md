@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-035 — Configured MCP client adapter (Done)
+- Current task: AURA-040 — Human approval workflow (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-035-mcp-adapter
+- Current branch: feat/AURA-040-approval-workflow
 
 ## Milestones
 | Milestone | Status |
@@ -14,7 +14,7 @@ Only record verified facts. Update at the beginning and end of each implementati
 | M1 — App shell and API | Not started |
 | M2 — Research workflow | Done |
 | M3 — Agent orchestration | Done |
-| M4 — Reliability and safety | Not started |
+| M4 — Reliability and safety | In Progress |
 | M5 — Files and knowledge | Not started |
 | M6 — Release readiness | Not started |
 
@@ -46,7 +46,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-032 completed on `feat/AURA-032-graph-nodes`. Added `AgentDependencies` and planner/researcher/synthesizer/verifier node contracts wired into `LangGraphAgentRunner`. Checks: `ruff check`, `ruff format --check`, `mypy app` (51 source files), `pytest -q` 99 passed. Merged via PR #24.
 - 2027-01-01: AURA-033 completed on `feat/AURA-033-checkpoint-resume`. Added migration `0002_checkpoints`, typed state JSON serialization, checkpoint repository, `run_from`/`run_with_checkpoints`, and `resume_run`. Checks: `ruff check`, `ruff format --check`, `mypy app` (53 source files), `pytest -q` 103 passed. Merged via PR #25.
 - 2027-01-01: AURA-034 completed on `feat/AURA-034-run-budgets`. Added `BudgetTracker` enforcing step, source, time, and usage limits with explicit stop reasons wired into `LangGraphAgentRunner`. Checks: `ruff check`, `ruff format --check`, `mypy app` (54 source files), `pytest -q` 107 passed. Merged via PR #26.
-- 2027-01-01: AURA-035 completed on `feat/AURA-035-mcp-adapter`. Added `MCPClientAdapter` with configured server allowlist, tool allowlist, SSRF-checked default transport, and env config. Fixed nondeterministic checkpoint/artifact ordering by using `rowid`. Checks: `ruff check`, `ruff format --check`, `mypy app` (55 source files), `pytest -q` 112 passed. M3 complete.
+- 2027-01-01: AURA-035 completed on `feat/AURA-035-mcp-adapter`. Added `MCPClientAdapter` with configured server allowlist, tool allowlist, SSRF-checked default transport, and env config. Fixed nondeterministic checkpoint/artifact ordering by using `rowid`. Checks: `ruff check`, `ruff format --check`, `mypy app` (55 source files), `pytest -q` 112 passed. M3 complete. Merged via PR #27.
+- 2027-01-01: AURA-040 completed on `feat/AURA-040-approval-workflow`. Added approval schemas/repository/API and `execute_with_approval` enforcing exact action, target, arguments hash, user, and expiry at execution time. Checks: `ruff check`, `ruff format --check`, `mypy app` (59 source files), `pytest -q` 117 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
