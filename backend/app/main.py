@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import approvals, documents, events, health, reports, runs
+from app.api.v1 import approvals, document_qa, documents, events, health, reports, runs
 from app.core.config import APP_VERSION, get_settings
 from app.core.database import connect
 from app.core.logging import configure_logging
@@ -42,4 +42,5 @@ app.include_router(events.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
 app.include_router(approvals.router, prefix="/api/v1")
 app.include_router(documents.router, prefix="/api/v1")
+app.include_router(document_qa.router, prefix="/api/v1")
 app.add_api_route("/health", health.get_health, methods=["GET"], include_in_schema=False)
