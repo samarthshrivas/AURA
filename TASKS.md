@@ -41,7 +41,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 | AURA-031 | Allowlisted tool registry | P0 | Done | Schemas, permissions, timeouts, audit |
 | AURA-032 | Planner/researcher/synthesizer/verifier nodes | P1 | Done | Defined node contracts |
 | AURA-033 | Checkpoint and resume | P1 | Done | Interrupted run resumes correctly |
-| AURA-034 | Run budgets and stop conditions | P0 | Backlog | Step/time/usage limits enforced |
+| AURA-034 | Run budgets and stop conditions | P0 | Done | Step/time/usage limits enforced |
 | AURA-035 | Configured MCP client adapter | P2 | Backlog | Only trusted configured servers/tools |
 
 ## M4 — Safety and reliability

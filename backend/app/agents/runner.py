@@ -56,25 +56,32 @@ class LangGraphAgentRunner(AgentRunner):
             return {**state, "status": RunStatus.FAILED, "error_code": "invalid_objective"}
         return {**state, "status": RunStatus.RUNNING, "step_count": state.get("step_count", 0) + 1}
 
-    def _planner(self, state: ResearchState) -> ResearchState:
+    def _guard(self, state: ResearchState) -> ResearchState | None:
         if state.get("status") == RunStatus.FAILED:
             return state
-        return planner_node(state, self._deps)
+        budget = self._deps.budget
+        if budget is not None:
+            reason = budget.stop_reason()
+            if reason is not None:
+                return {**state, "status": RunStatus.FAILED, "error_code": reason}
+            budget.record_step()
+        return None
+
+    def _planner(self, state: ResearchState) -> ResearchState:
+        blocked = self._guard(state)
+        return blocked if blocked is not None else planner_node(state, self._deps)
 
     def _researcher(self, state: ResearchState) -> ResearchState:
-        if state.get("status") == RunStatus.FAILED:
-            return state
-        return researcher_node(state, self._deps)
+        blocked = self._guard(state)
+        return blocked if blocked is not None else researcher_node(state, self._deps)
 
     def _synthesizer(self, state: ResearchState) -> ResearchState:
-        if state.get("status") == RunStatus.FAILED:
-            return state
-        return synthesizer_node(state, self._deps)
+        blocked = self._guard(state)
+        return blocked if blocked is not None else synthesizer_node(state, self._deps)
 
     def _verifier(self, state: ResearchState) -> ResearchState:
-        if state.get("status") == RunStatus.FAILED:
-            return state
-        return verifier_node(state, self._deps)
+        blocked = self._guard(state)
+        return blocked if blocked is not None else verifier_node(state, self._deps)
 
     def run(self, state: ResearchState) -> ResearchState:
         return cast(ResearchState, self._graph.invoke(state))
