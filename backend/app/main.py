@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 
 from app.api.v1 import health
-from app.core.config import APP_NAME, APP_VERSION
+from app.core.config import APP_VERSION
 
 app = FastAPI(title="AURA API", version=APP_VERSION)
 
