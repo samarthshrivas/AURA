@@ -16,7 +16,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 |---|---|---:|---|---|
 | AURA-010 | Data model and migrations | P0 | Done | Runs, events, steps, sources, artifacts, approvals |
 | AURA-011 | Health/version endpoints | P0 | Done | Documented and tested |
-| AURA-012 | Frontend shell/navigation | P1 | Backlog | Responsive dashboard shell |
+| AURA-012 | Frontend shell/navigation | P1 | Done | Responsive dashboard shell |
 | AURA-013 | Research task creation form | P0 | Backlog | Validated form calls API |
 | AURA-014 | Run list/detail pages | P0 | Backlog | Loading, empty, error, success states |
 | AURA-015 | Run create/list/get/cancel API | P0 | Backlog | Contract and integration tests |
