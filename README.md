@@ -73,6 +73,16 @@ $env:DATABASE_URL = "sqlite:///./data/my-run.db"
 `docker-compose.yml` defines an optional PostgreSQL service for future use; Docker
 is not started or required by the default workflow.
 
+### Database migrations
+Schema changes are versioned in `backend/app/repositories/migrations.py` and applied
+idempotently on demand:
+```bash
+cd backend
+python -m app.repositories.migrate
+```
+Tables: `users`, `workspaces`, `research_runs`, `run_events`, `research_steps`,
+`sources`, `evidence`, `artifacts`, `approvals`, plus `schema_migrations`.
+
 ### Environment configuration
 Copy `.env.example` to `.env` (never commit `.env`) and adjust as needed. The backend
 validates settings on load and raises a `ConfigError` listing every invalid variable:

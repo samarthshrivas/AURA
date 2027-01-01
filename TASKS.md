@@ -14,7 +14,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 ## M1 — App and API
 | ID | Task | Priority | Status | Acceptance |
 |---|---|---:|---|---|
-| AURA-010 | Data model and migrations | P0 | Backlog | Runs, events, steps, sources, artifacts, approvals |
+| AURA-010 | Data model and migrations | P0 | Done | Runs, events, steps, sources, artifacts, approvals |
 | AURA-011 | Health/version endpoints | P0 | Backlog | Documented and tested |
 | AURA-012 | Frontend shell/navigation | P1 | Backlog | Responsive dashboard shell |
 | AURA-013 | Research task creation form | P0 | Backlog | Validated form calls API |
