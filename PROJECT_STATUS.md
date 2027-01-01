@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-031 — Allowlisted tool registry (Done)
+- Current task: AURA-032 — Planner/researcher/synthesizer/verifier nodes (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-031-tool-registry
+- Current branch: feat/AURA-032-graph-nodes
 
 ## Milestones
 | Milestone | Status |
@@ -42,7 +42,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-026 completed on `feat/AURA-026-report-sources-ui`. Added `/api/v1/runs/{id}/report` and `/sources` endpoints, frontend types/client methods, and `ReportAndSources` panel with navigable citation links and evidence snippets. Checks: backend `ruff`/`mypy`/`pytest -q` 81 passed; frontend `lint`/`typecheck`/`build` passed. Merged via PR #20.
 - 2027-01-01: AURA-027 completed on `feat/AURA-027-citation-validator`. Added `validate_citations`/`validate_report_or_raise` rejecting unknown, undeclared, and duplicate source IDs, wired into `generate_report`. Checks: `ruff check`, `ruff format --check`, `mypy app` (46 source files), `pytest -q` 86 passed. M2 complete. Merged via PR #21.
 - 2027-01-01: AURA-030 completed on `feat/AURA-030-langgraph-runner`. Added typed `ResearchState`, `AgentRunner` interface, and `LangGraphAgentRunner` with validate→plan graph; added `langgraph>=1.0` to requirements. Checks: `ruff check`, `ruff format --check`, `mypy app` (49 source files), `pytest -q` 89 passed. Merged via PR #22.
-- 2027-01-01: AURA-031 completed on `feat/AURA-031-tool-registry`. Added `ToolRegistry` with allowlisted specs, action classes, required-arg validation, explicit write approval, timeouts, and hashed audit records. Checks: `ruff check`, `ruff format --check`, `mypy app` (50 source files), `pytest -q` 94 passed.
+- 2027-01-01: AURA-031 completed on `feat/AURA-031-tool-registry`. Added `ToolRegistry` with allowlisted specs, action classes, required-arg validation, explicit write approval, timeouts, and hashed audit records. Checks: `ruff check`, `ruff format --check`, `mypy app` (50 source files), `pytest -q` 94 passed. Merged via PR #23.
+- 2027-01-01: AURA-032 completed on `feat/AURA-032-graph-nodes`. Added `AgentDependencies` and planner/researcher/synthesizer/verifier node contracts wired into `LangGraphAgentRunner`. Checks: `ruff check`, `ruff format --check`, `mypy app` (51 source files), `pytest -q` 99 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
