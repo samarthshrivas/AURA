@@ -134,6 +134,17 @@ MIGRATIONS: Sequence[Migration] = [
         CREATE INDEX idx_run_checkpoints_run ON run_checkpoints(run_id, created_at);
         """,
     ),
+    (
+        "0003_idempotency",
+        """
+        CREATE TABLE idempotency_keys (
+            key TEXT PRIMARY KEY,
+            scope TEXT NOT NULL,
+            response_json TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        """,
+    ),
 ]
 
 
