@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-043 — Structured logs and trace IDs (Done)
+- Current task: AURA-044 — Evaluation dataset/runner (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-043-structured-logging
+- Current branch: feat/AURA-044-evaluation
 
 ## Milestones
 | Milestone | Status |
@@ -14,7 +14,7 @@ Only record verified facts. Update at the beginning and end of each implementati
 | M1 — App shell and API | Not started |
 | M2 — Research workflow | Done |
 | M3 — Agent orchestration | Done |
-| M4 — Reliability and safety | In Progress |
+| M4 — Reliability and safety | Done |
 | M5 — Files and knowledge | Not started |
 | M6 — Release readiness | Not started |
 
@@ -50,7 +50,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-040 completed on `feat/AURA-040-approval-workflow`. Added approval schemas/repository/API and `execute_with_approval` enforcing exact action, target, arguments hash, user, and expiry at execution time. Checks: `ruff check`, `ruff format --check`, `mypy app` (59 source files), `pytest -q` 117 passed. Merged via PR #28.
 - 2027-01-01: AURA-041 completed on `feat/AURA-041-retry-idempotency`. Added `retry_transient` with bounded exponential backoff and `execute_idempotent` backed by migration `0003_idempotency`. Checks: `ruff check`, `ruff format --check`, `mypy app` (61 source files), `pytest -q` 122 passed. Merged via PR #29.
 - 2027-01-01: AURA-042 completed on `feat/AURA-042-prompt-injection`. Added injection pattern detection, untrusted evidence delimiting/bounding, and `build_grounded_prompt` wired into report generation. Checks: `ruff check`, `ruff format --check`, `mypy app` (62 source files), `pytest -q` 127 passed. Merged via PR #30.
-- 2027-01-01: AURA-043 completed on `feat/AURA-043-structured-logging`. Added JSON structured logging with trace/run contextvars, secret redaction, and `TraceMiddleware` propagating `X-Trace-ID`. Checks: `ruff check`, `ruff format --check`, `mypy app` (64 source files), `pytest -q` 130 passed.
+- 2027-01-01: AURA-043 completed on `feat/AURA-043-structured-logging`. Added JSON structured logging with trace/run contextvars, secret redaction, and `TraceMiddleware` propagating `X-Trace-ID`. Checks: `ruff check`, `ruff format --check`, `mypy app` (64 source files), `pytest -q` 130 passed. Merged via PR #31.
+- 2027-01-01: AURA-044 completed on `feat/AURA-044-evaluation`. Added versioned `evals/dataset.json`, reproducible evaluation runner with completion/citation-validity/unsupported-claim/duration metrics, and CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (65 source files), `pytest -q` 133 passed; CLI reported 3 cases, completion 1.0, citation validity 1.0. M4 complete.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
