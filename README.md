@@ -1,0 +1,79 @@
+# AURA — Autonomous Research & Execution Agent
+**Tagline:** From questions to verified actions.
+
+AURA turns complex objectives into transparent, source-backed research workflows. It plans, researches, collects evidence, verifies claims, and creates reports. Consequential external actions require explicit human approval.
+
+## Product flow
+1. User submits an objective and constraints.
+2. AURA creates a bounded execution plan.
+3. Research tools search and read permitted sources.
+4. Evidence is stored with source metadata.
+5. A verifier checks claim/source support.
+6. A report is generated with citations and export options.
+7. User can inspect events, sources, artifacts, and run history.
+
+## Stack
+- Frontend: Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui.
+- Backend: Python, FastAPI, Pydantic.
+- Orchestration: LangGraph behind an `AgentRunner` interface.
+- Database: PostgreSQL; add pgvector during document-retrieval milestone.
+- Streaming: Server-Sent Events (SSE), with persisted/replayable events.
+- Search and LLM: provider adapters plus deterministic mock providers.
+- Browser reading: isolated Playwright worker, restricted to permitted read-only access.
+- Testing: Pytest, Vitest, Playwright.
+- Local environment: Docker Compose.
+- Git: feature branches and Conventional Commits.
+
+## Repository layout
+```text
+aura/
+├── AGENTS.md
+├── README.md
+├── PROJECT_STATUS.md
+├── ROADMAP.md
+├── TASKS.md
+├── DECISIONS.md
+├── GIT_WORKFLOW.md
+├── SECURITY.md
+├── frontend/
+├── backend/
+├── docs/
+└── prompts/
+```
+
+## MVP scope
+A user can create a research run, inspect its plan and live progress, view sources, and receive a citation-backed report. Runs persist and can be cancelled/resumed. The initial tools are read-only. Do not implement unrestricted shell execution, autonomous email sending, purchases, publishing, deletion, or account changes.
+
+## Setup
+OpenCode scaffolds the frontend and backend first, then adds PostgreSQL and migrations. Follow `AGENTS.md` and work one task at a time.
+
+### Prerequisites
+- Node.js 22+ and npm 10+
+- Python 3.11+ with `pip`
+
+### Backend (FastAPI)
+```bash
+cd backend
+python -m pip install -r requirements-dev.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+Health check: `GET http://127.0.0.1:8000/health` (also `/api/v1/health`) returns
+`{"status":"ok","service":"aura-backend","version":"0.1.0"}`.
+Tests: `cd backend && python -m pytest -q`
+
+### Frontend (Next.js)
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+Open `http://127.0.0.1:3000`. Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
+
+## MVP acceptance
+- Create/list/view/cancel research runs.
+- Persist plans, steps, events, sources, and report artifacts.
+- Stream progress and replay missed events after reconnect.
+- Validate that every citation refers to a stored source.
+- Mock providers allow tests without paid API keys.
+- Approval is checked server-side before any future side effect.
+- Fresh-clone setup and tests are documented.
