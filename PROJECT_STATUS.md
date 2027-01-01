@@ -3,19 +3,19 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-044 — Evaluation dataset/runner (Done)
+- Current task: AURA-050 — Secure file upload (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-044-evaluation
+- Current branch: feat/AURA-050-file-upload
 
 ## Milestones
 | Milestone | Status |
 |---|---|
 | M0 — Foundation | Done |
-| M1 — App shell and API | Not started |
+| M1 — App shell and API | Done |
 | M2 — Research workflow | Done |
 | M3 — Agent orchestration | Done |
 | M4 — Reliability and safety | Done |
-| M5 — Files and knowledge | Not started |
+| M5 — Files and knowledge | In Progress |
 | M6 — Release readiness | Not started |
 
 ## Work log
@@ -51,7 +51,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-041 completed on `feat/AURA-041-retry-idempotency`. Added `retry_transient` with bounded exponential backoff and `execute_idempotent` backed by migration `0003_idempotency`. Checks: `ruff check`, `ruff format --check`, `mypy app` (61 source files), `pytest -q` 122 passed. Merged via PR #29.
 - 2027-01-01: AURA-042 completed on `feat/AURA-042-prompt-injection`. Added injection pattern detection, untrusted evidence delimiting/bounding, and `build_grounded_prompt` wired into report generation. Checks: `ruff check`, `ruff format --check`, `mypy app` (62 source files), `pytest -q` 127 passed. Merged via PR #30.
 - 2027-01-01: AURA-043 completed on `feat/AURA-043-structured-logging`. Added JSON structured logging with trace/run contextvars, secret redaction, and `TraceMiddleware` propagating `X-Trace-ID`. Checks: `ruff check`, `ruff format --check`, `mypy app` (64 source files), `pytest -q` 130 passed. Merged via PR #31.
-- 2027-01-01: AURA-044 completed on `feat/AURA-044-evaluation`. Added versioned `evals/dataset.json`, reproducible evaluation runner with completion/citation-validity/unsupported-claim/duration metrics, and CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (65 source files), `pytest -q` 133 passed; CLI reported 3 cases, completion 1.0, citation validity 1.0. M4 complete.
+- 2027-01-01: AURA-044 completed on `feat/AURA-044-evaluation`. Added versioned `evals/dataset.json`, reproducible evaluation runner with completion/citation-validity/unsupported-claim/duration metrics, and CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (65 source files), `pytest -q` 133 passed; CLI reported 3 cases, completion 1.0, citation validity 1.0. M4 complete. Merged via PR #32.
+- 2027-01-01: AURA-050 completed on `feat/AURA-050-file-upload`. Added migration `0004_documents` (documents, document_chunks, FTS5 index), upload validation (type/size/filename/null bytes), and actor-scoped upload/list/get API. Checks: `ruff check`, `ruff format --check`, `mypy app` (68 source files), `pytest -q` 141 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.

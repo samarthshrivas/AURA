@@ -145,6 +145,40 @@ MIGRATIONS: Sequence[Migration] = [
         );
         """,
     ),
+    (
+        "0004_documents",
+        """
+        CREATE TABLE documents (
+            id TEXT PRIMARY KEY,
+            workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+            owner_user_id TEXT NOT NULL REFERENCES users(id),
+            filename TEXT NOT NULL,
+            mime_type TEXT NOT NULL,
+            size_bytes INTEGER NOT NULL,
+            storage_path TEXT NOT NULL,
+            content BLOB,
+            status TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX idx_documents_workspace ON documents(workspace_id, created_at);
+
+        CREATE TABLE document_chunks (
+            id TEXT PRIMARY KEY,
+            document_id TEXT NOT NULL REFERENCES documents(id),
+            chunk_index INTEGER NOT NULL,
+            text TEXT NOT NULL,
+            page INTEGER,
+            section TEXT
+        );
+
+        CREATE INDEX idx_document_chunks_doc ON document_chunks(document_id, chunk_index);
+
+        CREATE VIRTUAL TABLE document_chunks_fts USING fts5(
+            chunk_id UNINDEXED, document_id UNINDEXED, page UNINDEXED, section UNINDEXED, text
+        );
+        """,
+    ),
 ]
 
 
