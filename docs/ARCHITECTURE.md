@@ -70,3 +70,9 @@ flowchart TD
 Every loop consumes a step budget and has a stop condition. Persist run state independently of the browser. SSE is a view of persisted events; use event IDs for reconnect replay. Introduce Redis and a worker only when long-running tasks/concurrency justify it.
 
 Use a clean research-workspace UI: visible plan, timeline, evidence/source panel, report viewer, clear run controls, responsive layout, accessible contrast.
+
+## Implemented components (as of M6)
+- **Backend (`backend/app/`)**: FastAPI app with versioned `/api/v1` routers (health, runs, events, reports, approvals, documents, document Q&A); typed Pydantic schemas; actor-scoped SQLite repositories with versioned migrations; `AgentRunner` interface backed by `LangGraphAgentRunner` (validate → planner → researcher → synthesizer → verifier); allowlisted `ToolRegistry`, `SearchAdapter`, `SafePageReader`, and configured `MCPClientAdapter`; LLM/search provider adapters with deterministic mocks and an NVIDIA NIM adapter; approval enforcement, retries/idempotency, prompt-injection defenses, structured JSON logs with trace IDs, rate limits, and retention cleanup.
+- **Frontend (`frontend/src/`)**: Next.js App Router shell with responsive navigation, validated task creation form, run list/detail pages, SSE-ready API client, and report/sources panel with navigable citations.
+- **Storage**: On-demand SQLite (`sqlite:///./data/aura.db`) with FTS5 for document retrieval (ADR-007, ADR-008); optional PostgreSQL service defined in `docker-compose.yml` but not started by default.
+- **Docs**: `docs/DEPLOYMENT.md`, `docs/THREAT_MODEL.md`, `docs/DEMO.md`.
