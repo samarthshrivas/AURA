@@ -8,6 +8,7 @@ from app.repositories import artifacts as artifact_repo
 from app.schemas.evidence import EvidenceRecord
 from app.schemas.report import Citation, ReportSection, ResearchReport
 from app.schemas.sources import SourceRecord
+from app.services.citation_validator import validate_report_or_raise
 
 
 def generate_report(
@@ -36,12 +37,14 @@ def generate_report(
         )
         sections.append(ReportSection(title=title, body=body, citations=[citation]))
 
-    return ResearchReport(
+    report = ResearchReport(
         objective=objective,
         summary=summary,
         sections=sections,
         source_ids=sorted({item.source_id for item in valid_evidence}),
     )
+    validate_report_or_raise(report, set(source_by_id))
+    return report
 
 
 def persist_report(connection: sqlite3.Connection, run_id: str, report: ResearchReport) -> str:
