@@ -3,9 +3,9 @@ Only record verified facts. Update at the beginning and end of each implementati
 
 - Overall status: In progress
 - Current milestone: M1 — App shell and API
-- Current task: AURA-051 — PDF/DOCX/TXT/Markdown parsing (Done)
+- Current task: AURA-052 — Chunking and retrieval (Done)
 - Last updated: 2027-01-01
-- Current branch: feat/AURA-051-document-parsing
+- Current branch: feat/AURA-052-chunking-retrieval
 
 ## Milestones
 | Milestone | Status |
@@ -53,7 +53,8 @@ Only record verified facts. Update at the beginning and end of each implementati
 - 2027-01-01: AURA-043 completed on `feat/AURA-043-structured-logging`. Added JSON structured logging with trace/run contextvars, secret redaction, and `TraceMiddleware` propagating `X-Trace-ID`. Checks: `ruff check`, `ruff format --check`, `mypy app` (64 source files), `pytest -q` 130 passed. Merged via PR #31.
 - 2027-01-01: AURA-044 completed on `feat/AURA-044-evaluation`. Added versioned `evals/dataset.json`, reproducible evaluation runner with completion/citation-validity/unsupported-claim/duration metrics, and CLI. Checks: `ruff check`, `ruff format --check`, `mypy app` (65 source files), `pytest -q` 133 passed; CLI reported 3 cases, completion 1.0, citation validity 1.0. M4 complete. Merged via PR #32.
 - 2027-01-01: AURA-050 completed on `feat/AURA-050-file-upload`. Added migration `0004_documents` (documents, document_chunks, FTS5 index), upload validation (type/size/filename/null bytes), and actor-scoped upload/list/get API. Checks: `ruff check`, `ruff format --check`, `mypy app` (68 source files), `pytest -q` 141 passed. Merged via PR #33.
-- 2027-01-01: AURA-051 completed on `feat/AURA-051-document-parsing`. Added stdlib-only bounded parsing for TXT, Markdown (sections), DOCX (zip/XML), and PDF (FlateDecode text streams) with safe `ParseError` handling. Checks: `ruff check`, `ruff format --check`, `mypy app` (69 source files), `pytest -q` 148 passed.
+- 2027-01-01: AURA-051 completed on `feat/AURA-051-document-parsing`. Added stdlib-only bounded parsing for TXT, Markdown (sections), DOCX (zip/XML), and PDF (FlateDecode text streams) with safe `ParseError` handling. Checks: `ruff check`, `ruff format --check`, `mypy app` (69 source files), `pytest -q` 148 passed. Merged via PR #34.
+- 2027-01-01: AURA-052 completed on `feat/AURA-052-chunking-retrieval`. Added bounded overlapping chunking, document indexing with page/section metadata, and actor-scoped SQLite FTS5 retrieval (ADR-008, no pgvector service). Checks: `ruff check`, `ruff format --check`, `mypy app` (72 source files), `pytest -q` 151 passed.
 
 ## Blockers / decisions pending
 - Select initial LLM provider.
