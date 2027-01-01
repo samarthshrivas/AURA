@@ -65,7 +65,7 @@ States: `Backlog` · `Ready` · `In Progress` · `Blocked` · `In Review` · `Do
 | ID | Task | Priority | Status | Acceptance |
 |---|---|---:|---|---|
 | AURA-060 | Browser end-to-end tests | P0 | Done | Task-to-report flow tested |
-| AURA-061 | Production build/deployment guide | P1 | Backlog | Clean deployment documented |
+| AURA-061 | Production build/deployment guide | P1 | Done | Clean deployment documented |
 | AURA-062 | Rate limits, quotas, retention | P0 | Backlog | Server-side enforcement |
 | AURA-063 | Architecture docs and demo | P1 | Backlog | Diagram, threat model, demo script |
 

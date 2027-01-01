@@ -125,6 +125,9 @@ npm run dev
 Open `http://127.0.0.1:3000`. Set `NEXT_PUBLIC_API_BASE_URL` (default
 `http://127.0.0.1:8000`) if the backend runs elsewhere.
 
+## Deployment
+See `docs/DEPLOYMENT.md` for production build, environment, and deployment steps.
+
 ## Checks
 Run from the repository root:
 ```bash
