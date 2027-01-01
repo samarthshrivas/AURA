@@ -120,6 +120,20 @@ MIGRATIONS: Sequence[Migration] = [
         CREATE INDEX idx_approvals_run ON approvals(run_id);
         """,
     ),
+    (
+        "0002_checkpoints",
+        """
+        CREATE TABLE run_checkpoints (
+            id TEXT PRIMARY KEY,
+            run_id TEXT NOT NULL REFERENCES research_runs(id),
+            node TEXT NOT NULL,
+            state_json TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX idx_run_checkpoints_run ON run_checkpoints(run_id, created_at);
+        """,
+    ),
 ]
 
 
