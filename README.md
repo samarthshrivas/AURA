@@ -49,14 +49,23 @@ OpenCode scaffolds the frontend and backend first, then adds PostgreSQL and migr
 
 ### Prerequisites
 - Node.js 22+ and npm 10+
-- Python 3.11+ with `pip`
+- **Python 3.11+** (Python 3.9 will fail with a Pydantic/FastAPI `Undefined` import error)
 
 ### Backend (FastAPI)
+On Windows, `python` on PATH may be Python 3.9 — use the `py -3.11` launcher or the
+provided script:
+```powershell
+cd backend
+.\run.ps1
+```
+Or manually:
 ```bash
 cd backend
-python -m pip install -r requirements-dev.txt
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+py -3.11 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
+On macOS/Linux, use `python3.11 -m venv .venv` and `.venv/bin/python`.
 ### API endpoints (current)
 | Method | Path | Description |
 |---|---|---|
