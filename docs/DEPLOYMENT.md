@@ -40,6 +40,17 @@ npm run start -- -p 3000
 `NEXT_PUBLIC_API_BASE_URL` is baked at build time and must match the backend origin
 listed in `CORS_ORIGINS`.
 
+## Docker (lightweight Alpine images)
+Multi-stage Dockerfiles use `python:3.11-alpine` (backend, runtime deps only, non-root)
+and `node:22-alpine` with Next.js `output: "standalone"` (frontend, non-root).
+```bash
+docker compose -f docker-compose.app.yml up --build
+```
+This exposes the frontend on `http://localhost:3000` and backend on
+`http://localhost:8000`, with a persistent `aura_data` volume for SQLite. Set
+`NVIDIA_API_KEY`, `LLM_PROVIDER`, `CORS_ORIGINS`, and `NEXT_PUBLIC_API_BASE_URL`
+in the environment before starting.
+
 ## Optional PostgreSQL
 `docker-compose.yml` defines an optional PostgreSQL service for deployments that
 need a shared database server. It is not started by default; set `POSTGRES_PASSWORD`
